@@ -1,10 +1,10 @@
 package gr.daemon.squarerobin.model;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.TreeMap;
-import java.util.Iterator;
-import java.util.Map.Entry;
+import org.codeberg.util.ArrayList;
+import org.codeberg.util.HashMap;
+import org.codeberg.util.TreeMap;
+import org.codeberg.util.Iterator;
+import org.codeberg.util.Map.Entry;
 import org.junit.Before;
 import org.junit.Test;
 import static org.junit.Assert.*;

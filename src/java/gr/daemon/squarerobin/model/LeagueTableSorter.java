@@ -1,7 +1,7 @@
 package gr.daemon.squarerobin.model;
 
-import java.util.Arrays;
-import java.util.Comparator;
+import org.codeberg.util.Arrays;
+import org.codeberg.util.Comparator;
 
 public class LeagueTableSorter {
     private String[][] leagueTable;
