@@ -1,12 +1,12 @@
 package gr.daemon.squarerobin.model;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.TreeMap;
-import java.util.Map.Entry;
-import java.util.HashSet;
-import java.util.Collections;
-import java.util.Iterator;
+import org.codeberg.util.ArrayList;
+import org.codeberg.util.HashMap;
+import org.codeberg.util.TreeMap;
+import org.codeberg.util.Map.Entry;
+import org.codeberg.util.HashSet;
+import org.codeberg.util.Collections;
+import org.codeberg.util.Iterator;
 
 public class Scheduler {
     

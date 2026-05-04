@@ -1,11 +1,11 @@
 package gr.daemon.squarerobin.cli;
 
 import gr.daemon.squarerobin.model.Scheduler;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Scanner;
-import java.util.TreeMap;
+import org.codeberg.util.ArrayList;
+import org.codeberg.util.Arrays;
+import org.codeberg.util.HashMap;
+import org.codeberg.util.Scanner;
+import org.codeberg.util.TreeMap;
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;
 import org.apache.commons.cli.GnuParser;

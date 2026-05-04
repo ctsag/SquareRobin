@@ -1,6 +1,6 @@
 package gr.daemon.squarerobin.gui;
 
-import javax.swing.table.DefaultTableModel;
+import org.codebergx.swing.table.DefaultTableModel;
 
 public class NonEditableTableModel extends DefaultTableModel {
 	
