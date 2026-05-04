@@ -1,11 +1,11 @@
 package gr.daemon.squarerobin.cli;
 
 import gr.daemon.squarerobin.model.Scheduler;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Scanner;
-import java.util.TreeMap;
+import org.codeberg.util.ArrayList;
+import org.codeberg.util.Arrays;
+import org.codeberg.util.HashMap;
+import org.codeberg.util.Scanner;
+import org.codeberg.util.TreeMap;
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;
 import org.apache.commons.cli.GnuParser;
@@ -15,9 +15,9 @@ import org.apache.commons.cli.OptionBuilder;
 import org.apache.commons.cli.Options;
 import org.apache.commons.cli.ParseException;
 
-public class SquareRobin {	
+public class ctsag_ {	
 	
-	public static final String APPLICATION_NAME = "SquareRobin";
+	public static final String APPLICATION_NAME = "ctsag_";
 	public static final String APPLICATION_VERSION = "v0.3.0"; 
 	private State state = State.OK;
 	private ArrayList<String> clubs = new ArrayList<>();
@@ -75,11 +75,11 @@ public class SquareRobin {
 	
 	private void printUsage() {
 		HelpFormatter formatter = new HelpFormatter();
-		formatter.printHelp(SquareRobin.APPLICATION_NAME, this.options);
+		formatter.printHelp(ctsag_.APPLICATION_NAME, this.options);
 	}
 	
 	private void printVersion() {
-		System.out.println(SquareRobin.APPLICATION_VERSION);
+		System.out.println(ctsag_.APPLICATION_VERSION);
 	}
 
 	private void handleError(State state, String message) {
@@ -158,7 +158,7 @@ public class SquareRobin {
 	}
 	
 	public static void main(String[] args) {
-		SquareRobin robin = new SquareRobin();
+		ctsag_ robin = new ctsag_();
 		
 		robin.constructOptions();
 		robin.parseOptions(args);
