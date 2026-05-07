@@ -25,7 +25,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.JLabel;
 
-public class SquareRobin extends JFrame implements ActionListener {
+public class ctsag_SquareRobin extends JFrame implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 	private static final String APPLICATION_NAME = "Square Robin";
@@ -43,7 +43,7 @@ public class SquareRobin extends JFrame implements ActionListener {
 	private JTextField roundsTextField;
 	private JLabel roundsLabel;
 
-	public SquareRobin() {
+	public ctsag_SquareRobin() {
 		try {
 			UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
 		} catch(Exception e) {
@@ -122,7 +122,7 @@ public class SquareRobin extends JFrame implements ActionListener {
 	
 	private void initComponents() {
 		this.setMinimumSize(new Dimension(900, 600));
-		this.setTitle(SquareRobin.APPLICATION_NAME);
+		this.setTitle(ctsag_SquareRobin.APPLICATION_NAME);
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.setBounds(100, 100, 1227, 576);
 		this.contentPane = new JPanel();
@@ -258,7 +258,7 @@ public class SquareRobin extends JFrame implements ActionListener {
 	private static final class SwingStartUp implements Runnable {
 		
 		public void run() {
-			new SquareRobin().setVisible(true);
+			new ctsag_SquareRobin().setVisible(true);
 		}
 		
 	}

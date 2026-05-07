@@ -15,9 +15,9 @@ import org.apache.commons.cli.OptionBuilder;
 import org.apache.commons.cli.Options;
 import org.apache.commons.cli.ParseException;
 
-public class SquareRobin {	
+public class ctsag_SquareRobin {	
 	
-	public static final String APPLICATION_NAME = "SquareRobin";
+	public static final String APPLICATION_NAME = "ctsag_SquareRobin";
 	public static final String APPLICATION_VERSION = "v0.3.0"; 
 	private State state = State.OK;
 	private ArrayList<String> clubs = new ArrayList<>();
@@ -75,11 +75,11 @@ public class SquareRobin {
 	
 	private void printUsage() {
 		HelpFormatter formatter = new HelpFormatter();
-		formatter.printHelp(SquareRobin.APPLICATION_NAME, this.options);
+		formatter.printHelp(ctsag_SquareRobin.APPLICATION_NAME, this.options);
 	}
 	
 	private void printVersion() {
-		System.out.println(SquareRobin.APPLICATION_VERSION);
+		System.out.println(ctsag_SquareRobin.APPLICATION_VERSION);
 	}
 
 	private void handleError(State state, String message) {
@@ -158,7 +158,7 @@ public class SquareRobin {
 	}
 	
 	public static void main(String[] args) {
-		SquareRobin robin = new SquareRobin();
+		ctsag_SquareRobin robin = new ctsag_SquareRobin();
 		
 		robin.constructOptions();
 		robin.parseOptions(args);

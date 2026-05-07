@@ -1,6 +1,6 @@
 package gr.daemon.squarerobin.cli;
 
-import gr.daemon.squarerobin.cli.SquareRobin;
+import gr.daemon.squarerobin.cli.ctsag_SquareRobin;
 import gr.daemon.squarerobin.cli.State;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -9,7 +9,7 @@ import java.security.Permission;
 import static org.junit.Assert.*;
 import org.junit.Test;
 
-public class SquareRobinTest {
+public class ctsag_SquareRobinTest {
 
 	private class ExitException extends SecurityException {
 
@@ -75,7 +75,7 @@ public class SquareRobinTest {
 		System.setIn(new ByteArrayInputStream(systemIn.getBytes()));		
 		System.setOut(new PrintStream(systemOut));
 
-		SquareRobin.main(new String[]{});
+		ctsag_SquareRobin.main(new String[]{});
 
 		// Assert number of days
 		for (int i = 1; i < clubs.length; i++) {
@@ -102,7 +102,7 @@ public class SquareRobinTest {
 		System.setIn(new ByteArrayInputStream(systemIn.getBytes()));		
 		System.setOut(new PrintStream(systemOut));
 
-		SquareRobin.main(new String[]{"-nodays"});
+		ctsag_SquareRobin.main(new String[]{"-nodays"});
 
 		// Assert days are not printed
 		for (int i = 1; i < clubs.length; i++) {
@@ -129,7 +129,7 @@ public class SquareRobinTest {
 		System.setIn(new ByteArrayInputStream(systemIn.getBytes()));		
 		System.setOut(new PrintStream(systemOut));
 
-		SquareRobin.main(new String[]{"-norounds"});
+		ctsag_SquareRobin.main(new String[]{"-norounds"});
 
 		// Assert days are not printed
 		for (int i = 1; i <= 2; i++) {
@@ -158,7 +158,7 @@ public class SquareRobinTest {
 		System.setIn(new ByteArrayInputStream(systemIn.getBytes()));		
 		System.setOut(new PrintStream(systemOut));
 
-		SquareRobin.main(new String[]{"-only", onlyForClub});
+		ctsag_SquareRobin.main(new String[]{"-only", onlyForClub});
 
 		// Assert only the matches of the specified club are printed
 		for (String club : otherClubs) {
@@ -183,7 +183,7 @@ public class SquareRobinTest {
 		System.setIn(new ByteArrayInputStream(systemIn.getBytes()));		
 		System.setOut(new PrintStream(systemOut));
 
-		SquareRobin.main(new String[]{"-only", onlyForClub, "-nodays"});
+		ctsag_SquareRobin.main(new String[]{"-only", onlyForClub, "-nodays"});
 		
 		// Assert days are not printed
 		for (int i = 1; i < clubs.length; i++) {
@@ -204,10 +204,10 @@ public class SquareRobinTest {
 		// Setup input and output.
 		System.setOut(new PrintStream(systemOut));
 
-		SquareRobin.main(new String[]{"-help"});
+		ctsag_SquareRobin.main(new String[]{"-help"});
 
 		// Assert help is printed
-		assertEquals(1, this.countOccurences(systemOut.toString(), "usage: " + SquareRobin.APPLICATION_NAME));
+		assertEquals(1, this.countOccurences(systemOut.toString(), "usage: " + ctsag_SquareRobin.APPLICATION_NAME));
 	}
 	
 	@Test
@@ -217,10 +217,10 @@ public class SquareRobinTest {
 		// Setup input and output.
 		System.setOut(new PrintStream(systemOut));
 
-		SquareRobin.main(new String[]{"-version"});
+		ctsag_SquareRobin.main(new String[]{"-version"});
 
 		// Assert help is printed
-		assertEquals(1, this.countOccurences(systemOut.toString(), SquareRobin.APPLICATION_VERSION));
+		assertEquals(1, this.countOccurences(systemOut.toString(), ctsag_SquareRobin.APPLICATION_VERSION));
 	}	
 	
 	@Test
@@ -240,7 +240,7 @@ public class SquareRobinTest {
 		// Assert odd number of clubs produces appropriate exit code
 		System.setSecurityManager(new NoExitSecurityManager());
 		try {
-			SquareRobin.main(new String[]{});
+			ctsag_SquareRobin.main(new String[]{});
 			fail("System.exit() expected");
 		} catch(ExitException e) {			
 			assertEquals(State.ODD_CLUBS.getValue(), e.getExitCode());
@@ -261,7 +261,7 @@ public class SquareRobinTest {
 		// Assert insufficient number of clubs produces appropriate exit code
 		System.setSecurityManager(new NoExitSecurityManager());
 		try {
-			SquareRobin.main(new String[]{});
+			ctsag_SquareRobin.main(new String[]{});
 			fail("System.exit() expected");
 		} catch(ExitException e) {
 			assertEquals(State.INSUFFICIENT_CLUBS.getValue(), e.getExitCode());
@@ -279,7 +279,7 @@ public class SquareRobinTest {
 		
 		// Assert invalid GNU arguments produce appropriate exit code		
 		try {
-			SquareRobin.main(new String[]{"-invalid"});
+			ctsag_SquareRobin.main(new String[]{"-invalid"});
 			fail("System.exit() expected");
 		} catch(ExitException e) {
 			assertEquals(State.INVALID_ARGUMENTS.getValue(), e.getExitCode());
@@ -290,7 +290,7 @@ public class SquareRobinTest {
 		
 		// Assert invalid non-GNU arguments produce appropriate exit code		
 		try {
-			SquareRobin.main(new String[]{"invalid arguments"});
+			ctsag_SquareRobin.main(new String[]{"invalid arguments"});
 			fail("System.exit() expected");
 		} catch(ExitException e) {
 			assertEquals(State.INVALID_ARGUMENTS.getValue(), e.getExitCode());
@@ -319,7 +319,7 @@ public class SquareRobinTest {
 		// Assert an uncaught exception (such as duplicate teams) produces the appropriate exit code and outputs the exception message properly
 		System.setSecurityManager(new NoExitSecurityManager());
 		try {
-			SquareRobin.main(new String[]{});
+			ctsag_SquareRobin.main(new String[]{});
 			fail("System.exit() expected");
 		} catch(ExitException e) {			
 			assertEquals(State.UNSPECIFIED_ERROR.getValue(), e.getExitCode());
